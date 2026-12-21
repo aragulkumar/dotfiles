@@ -37,7 +37,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "ghostty"
 local fileManager = "nemo"
-local browser = "chromium"
+local browser = "zen-browser"
 local launcher = "rofi -show drun -show-icons"
 local runner = "rofi -show run"
 
@@ -64,6 +64,7 @@ hl.on("hyprland.start", function ()
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("TERMINAL", "ghostty")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -----------------------
