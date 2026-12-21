@@ -386,3 +386,10 @@ hl.window_rule({
     match   = { class = "^(chromium)$" },
     opacity = "1.0 override 1.0 override",
 })
+
+-- Keep Ghostty text opaque; transparency/blur is handled by Ghostty's background opacity.
+hl.window_rule({
+    name    = "ghostty-opacity",
+    match   = { class = "^(com.mitchellh.ghostty)$" },
+    opacity = "1.0 override 1.0 override",
+})

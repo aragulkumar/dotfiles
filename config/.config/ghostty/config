@@ -4,5 +4,6 @@ command = /usr/bin/zellij
 # Terminal colors and transparency
 background = #000000
 foreground = #ffffff
-background-opacity = 0.9
+background-opacity = 0.95
 background-opacity-cells = true
+background-blur = true
