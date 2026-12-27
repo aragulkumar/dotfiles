@@ -9,6 +9,7 @@
 # Usage:
 #   ./install.sh              create/repair symlinks
 #   ./install.sh --dry-run    show what would happen, change nothing
+#   ./install.sh --desktop-only [--dry-run]  link desktop configs and helpers only
 #   ./install.sh --help       show help
 
 set -euo pipefail
@@ -21,6 +22,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 BACKUP_DIR="$BACKUP_ROOT/$STAMP"
 
 DRY_RUN=0
+DESKTOP_ONLY=0
 BACKED_UP=0
 LINKED=0
 ALREADY=0
@@ -31,6 +33,11 @@ ERRORS=0
 MAPPINGS=(
   "config/.config/hypr|.config/hypr"
   "config/.config/waybar|.config/waybar"
+  "config/.config/rofi|.config/rofi"
+  "config/.config/mako|.config/mako"
+  "config/.config/nwg-dock-hyprland|.config/nwg-dock-hyprland"
+  "config/.cache/nwg-dock-pinned|.cache/nwg-dock-pinned"
+  "config/.config/gtk-3.0/settings.ini|.config/gtk-3.0/settings.ini"
   "config/.config/kitty|.config/kitty"
   "config/.config/ghostty/config|.config/ghostty/config"
   "config/.config/mimeapps.list|.config/mimeapps.list"
@@ -40,6 +47,8 @@ MAPPINGS=(
   "shell/.bashrc|.bashrc"
   "shell/.zshrc|.zshrc"
   "git/.gitconfig|.gitconfig"
+  "scripts/desktop-session-start|.local/bin/dotfiles-desktop-start"
+  "scripts/waybar-brightness|.local/bin/dotfiles-waybar-brightness"
 )
 
 if [ -t 1 ]; then
@@ -54,12 +63,13 @@ warn()  { printf '%s[warn]%s  %s\n'  "$YELLOW" "$RESET" "$*"; }
 err()   { printf '%s[error]%s %s\n'  "$RED"    "$RESET" "$*" >&2; }
 
 usage() {
-  sed -n '2,16p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 for arg in "$@"; do
   case "$arg" in
     -n|--dry-run) DRY_RUN=1 ;;
+    --desktop-only) DESKTOP_ONLY=1 ;;
     -h|--help)    usage; exit 0 ;;
     *)            err "unknown option: $arg"; usage; exit 2 ;;
   esac
@@ -103,8 +113,29 @@ backup_dest() {
   warn "backed up $dest -> $target"
 }
 
+is_desktop_mapping() {
+  case "$1" in
+    "config/.config/hypr|.config/hypr"|\
+    "config/.config/waybar|.config/waybar"|\
+    "config/.config/rofi|.config/rofi"|\
+    "config/.config/mako|.config/mako"|\
+    "config/.config/nwg-dock-hyprland|.config/nwg-dock-hyprland"|\
+    "config/.cache/nwg-dock-pinned|.cache/nwg-dock-pinned"|\
+    "config/.config/gtk-3.0/settings.ini|.config/gtk-3.0/settings.ini"|\
+    "config/.config/ghostty/config|.config/ghostty/config"|\
+    "scripts/desktop-session-start|.local/bin/dotfiles-desktop-start"|\
+    "scripts/waybar-brightness|.local/bin/dotfiles-waybar-brightness")
+      return 0
+      ;;
+    *) return 1 ;;
+  esac
+}
+
 # ---- main loop -------------------------------------------------------------
 for mapping in "${MAPPINGS[@]}"; do
+  if [ "$DESKTOP_ONLY" -eq 1 ] && ! is_desktop_mapping "$mapping"; then
+    continue
+  fi
   src_rel="${mapping%%|*}"
   dest_rel="${mapping#*|}"
   src="$REPO_DIR/$src_rel"
@@ -151,6 +182,9 @@ if [ "$DRY_RUN" -eq 0 ]; then
   echo
   info "verifying links..."
   for mapping in "${MAPPINGS[@]}"; do
+    if [ "$DESKTOP_ONLY" -eq 1 ] && ! is_desktop_mapping "$mapping"; then
+      continue
+    fi
     src_rel="${mapping%%|*}"
     dest_rel="${mapping#*|}"
     src="$REPO_DIR/$src_rel"

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+percent="$(brightnessctl -m 2>/dev/null | awk -F, 'NR == 1 { gsub(/%/, "", $5); print $5 }')"
+if [[ ! "$percent" =~ ^[0-9]+$ ]]; then
+  printf '{"text":"󰃠 --","tooltip":"Brightness unavailable"}\n'
+  exit 0
+fi
+
+printf '{"text":"󰃠 %s%%","tooltip":"Screen brightness: %s%%"}\n' "$percent" "$percent"

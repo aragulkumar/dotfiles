@@ -1,0 +1,27 @@
+font=Inter 11
+width=360
+height=120
+outer-margin=12
+margin=8
+padding=14
+border-size=1
+border-radius=16
+background-color=#171a22ed
+text-color=#f2f4f7
+border-color=#ffffff22
+progress-color=over #b6c9ed
+icons=1
+max-icon-size=38
+icon-border-radius=10
+default-timeout=6000
+max-visible=4
+sort=-time
+layer=overlay
+anchor=top-right
+
+[urgency=low]
+border-color=#ffffff16
+
+[urgency=high]
+border-color=#e58d91
+default-timeout=0

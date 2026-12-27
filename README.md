@@ -11,10 +11,16 @@ symlinks pointing back here, so editing `~/.config/hypr/hyprland.lua` edits
 ```text
 dotfiles/
 ├── config/
+│   ├── .cache/
+│   │   └── nwg-dock-pinned # Ghostty, Zen, and Nemo dock pins
 │   └── .config/
 │       ├── nvim/          # Neovim
 │       ├── hypr/          # Hyprland (hyprland.lua)
 │       ├── waybar/        # Waybar (config.jsonc, style.css)
+│       ├── rofi/          # Spotlight-style application launcher
+│       ├── mako/          # Notification daemon styling
+│       ├── nwg-dock-hyprland/ # Floating application dock
+│       ├── gtk-3.0/        # Shared GTK theme, icon, and cursor selection
 │       ├── kitty/         # Kitty terminal
 │       └── zellij/        # Zellij multiplexer
 ├── shell/
@@ -25,6 +31,9 @@ dotfiles/
 │   ├── .gitconfig         # local/private, git-ignored
 │   └── .gitconfig.example # tracked template
 ├── scripts/
+│   ├── desktop-session-start
+│   ├── install-desktop-packages.sh
+│   ├── waybar-brightness
 │   └── export-packages.sh # regenerate packages/pkglist.txt
 ├── wallpapers/
 ├── packages/
@@ -41,6 +50,13 @@ Empty config directories contain a `.gitkeep` so Git preserves them.
 | -------------------------------- | ---------------------- |
 | `config/.config/hypr`            | `~/.config/hypr`       |
 | `config/.config/waybar`          | `~/.config/waybar`     |
+| `config/.config/rofi`            | `~/.config/rofi`       |
+| `config/.config/mako`            | `~/.config/mako`       |
+| `config/.config/nwg-dock-hyprland` | `~/.config/nwg-dock-hyprland` |
+| `config/.cache/nwg-dock-pinned`   | `~/.cache/nwg-dock-pinned` |
+| `config/.config/gtk-3.0/settings.ini` | `~/.config/gtk-3.0/settings.ini` |
+| `scripts/desktop-session-start`   | `~/.local/bin/dotfiles-desktop-start` |
+| `scripts/waybar-brightness`       | `~/.local/bin/dotfiles-waybar-brightness` |
 | `config/.config/kitty`           | `~/.config/kitty`      |
 | `config/.config/nvim`            | `~/.config/nvim`       |
 | `config/.config/zellij`          | `~/.config/zellij`     |
@@ -54,6 +70,47 @@ there is nothing to sync back and forth.
 
 `install.sh` is idempotent: it skips links that are already correct, and it
 never overwrites a real file — it moves it to a timestamped backup first.
+
+## Liquid Glass desktop session
+
+The desktop keeps Hyprland and the existing keybinds, terminal workflow, GTK
+theme, icon theme, and cursor theme. Its user interface is provided by:
+
+- **Waybar** for the rounded top status bar, workspaces, clock, tray, audio,
+  network, Bluetooth, battery, brightness, CPU, and RAM.
+- **Rofi** for the centered application and command launcher.
+- **nwg-dock-hyprland** for the bottom application dock.
+- **Mako** for notifications.
+- **Hypridle + Hyprlock** for idle handling, suspend locking, and the blurred
+  lock screen.
+- **Ghostty** for the terminal; its existing Zellij-on-open workflow remains.
+- **awww** for wallpaper rendering. Wallpaper content is user-selected and is
+  not copied from another desktop project.
+
+The MacTahoe dark GTK, icon, and cursor themes and Inter / JetBrains Mono fonts
+are already installed on this machine, so the setup reuses them. Hyprland blur
+is limited to UI layers; application windows stay opaque for text clarity.
+
+The old Modus checkout and its configuration are left on disk. The Hyprland
+session starter no longer launches it. Run `scripts/install-desktop-packages.sh`
+to install the two missing Arch packages (`hyprlock` and
+`nwg-dock-hyprland`), then run `./install.sh --desktop-only` to link only the
+desktop configs and helper scripts. This mode leaves shell and other dotfiles
+alone.
+The starter at `~/.local/bin/dotfiles-desktop-start` launches each component
+independently and logs startup details to
+`~/.cache/dotfiles-desktop-session.log`. If one optional program is missing,
+the other components still start.
+
+Set `DOTFILES_WALLPAPER` to an image path in the session environment to have
+the starter load it with a short fade through awww. Without that variable the
+starter leaves wallpaper selection alone.
+
+Modus is not deleted or edited. The pre-migration Hyprland, idle, Waybar, and
+Ghostty files are copied to `~/.dotfiles-backup/<timestamp>-liquid-glass/`.
+To roll back, restore those files to their matching paths under
+`config/.config/` and log out and back in; the previous Hyprland file starts
+Modus again. The package install is additive and does not remove anything.
 
 ## Fresh Arch Linux installation
 
@@ -96,6 +153,12 @@ never overwrites a real file — it moves it to a timestamped backup first.
    ```
 
    `install.sh` never installs packages.
+
+   For the lock screen and dock added to this setup, run:
+
+   ```bash
+   ./scripts/install-desktop-packages.sh
+   ```
 
 6. Reload your shell:
 

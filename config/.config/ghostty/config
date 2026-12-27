@@ -1,9 +1,16 @@
-# Start Zellij automatically in every Ghostty window.
+# Keep the existing Zellij workflow and soften the terminal against the desktop palette.
 command = /usr/bin/zellij
 
 # Terminal colors and transparency
-background = #000000
-foreground = #ffffff
-background-opacity = 0.95
+background = #151820
+foreground = #edf0f5
+cursor-color = #b6c9ed
+selection-background = #3c4558
+selection-foreground = #f5f6f8
+background-opacity = 0.88
 background-opacity-cells = true
 background-blur = true
+font-family = JetBrainsMono Nerd Font
+font-size = 12
+window-padding-x = 14
+window-padding-y = 12

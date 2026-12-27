@@ -1,135 +1,116 @@
 {
   "layer": "top",
-  "modules-left": ["hyprland/workspaces", "group/media"],
+  "position": "top",
+  "height": 40,
+  "margin": "8 12 0",
+  "spacing": 8,
+  "exclusive": true,
+  "reload_style_on_change": true,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
   "modules-right": [
-    "hyprland/submap",
-    "group/volume",
-    "battery",
-    "bluetooth",
     "network",
+    "bluetooth",
+    "pulseaudio",
+    "custom/brightness",
+    "battery",
     "cpu",
-    "memory"
+    "memory",
+    "tray"
   ],
-  "hyprland/window": {
-    "max-length": 50
-  },
-  "battery": {
-    "interval": 60,
-    "format": "{capacity}% {icon}",
-    "format-icons": {
-      "default": [
-        "󰂎",
-        "󰁺",
-        "󰁻",
-        "󰁼",
-        "󰁽",
-        "󰁾",
-        "󰁿",
-        "󰂀",
-        "󰂁",
-        "󰂂",
-        "󰁹"
-      ],
-      "charging": [
-        "󰢟",
-        "󰢜",
-        "󰂆",
-        "󰂇",
-        "󰂈",
-        "󰢝",
-        "󰂉",
-        "󰢞",
-        "󰂊",
-        "󰂋",
-        "󰂅"
-      ]
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "sort-by-number": true,
+    "all-outputs": false,
+    "active-only": false,
+    "persistent-workspaces": {
+      "*": 5
     }
   },
-  "bluetooth": {
-    "format": "",
-    "format-disabled": "", // an empty format will hide the module
-    "format-connected": " {num_connections}",
-    "tooltip-format": "{controller_alias}\t{controller_address}",
-    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "on-click": "exec ghostty --title=bluetui -e bluetui"
-  },
-  "cpu": {
-    "interval": 10,
-    "format": " {}%",
-    "max-length": 10,
-    "on-click": "exec ghostty --title=btop -e btop"
-  },
-  "memory": {
-    "interval": 30,
-    "format": " {percentage}%",
-    "tooltip-format": "{used:0.1f}G/{total:0.1f}G used",
-    "on-click": "exec ghostty --title=htop -e htop"
-  },
-  "network": {
-    "format": "",
-    "format-wifi": "",
-    "format-ethernet": "",
-    "format-disconnected": "󰤭", //An empty format will hide the module.
-    "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
-    "tooltip-format-ethernet": "{ifname} ",
-    "tooltip-format-disconnected": "󰖪",
-    "max-length": 50,
-    "on-click": "exec nmrs"
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 32,
+    "rewrite": {
+      "Ghostty": "Terminal"
+    },
+    "tooltip": false
   },
   "clock": {
-    "format": "󰥔 {:%a, %d. %b %I:%M %p}",
+    "interval": 30,
+    "format": "{:%a, %b %d  ·  %I:%M %p}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
+      "mode": "month",
       "format": {
-        "today": "<span color='#75f1fa'><b>{}</b></span>"
+        "today": "<span color='#b6c9ed'><b>{}</b></span>"
       }
     },
-    "on-click": "exec chromium --app=https://calendar.google.com"
+    "on-click": "rofi -show drun"
+  },
+  "network": {
+    "interval": 5,
+    "format": "{icon}",
+    "format-wifi": "󰖩",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰖪",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
+    "tooltip-format-ethernet": "Ethernet · {ipaddr}",
+    "on-click": "ghostty --title=Network -e nmtui"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "",
+    "format-connected": "󰂱 {num_connections}",
+    "tooltip-format": "Bluetooth",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "ghostty --title=Bluetooth -e bluetoothctl"
   },
   "pulseaudio": {
-    "format": "{volume}% {icon}",
-    "format-muted": "",
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁",
     "format-icons": {
-      "default": ["", ""]
+      "default": ["󰕿", "󰖀", "󰕾"]
     },
-    "scroll-step": 1,
-    "ignored-sinks": ["Easy Effects Sink"],
+    "scroll-step": 2,
     "on-click": "pavucontrol"
   },
-  "pulseaudio/slider": {
-    "min": 0,
-    "max": 100,
-    "orientation": "horizontal"
+  "custom/brightness": {
+    "exec": "~/.local/bin/dotfiles-waybar-brightness",
+    "return-type": "json",
+    "interval": 5,
+    "format": "{text}",
+    "tooltip": true,
+    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-"
   },
-  "group/volume": {
-    "orientation": "horizontal",
-    "modules": ["pulseaudio", "pulseaudio/slider"]
-  },
-      "group/media": {
-      "orientation": "horizontal",
-      "modules": [
-        "custom/media-animation",
-        "custom/media-now-playing",
-        "custom/media-time"
-      ]
+  "battery": {
+    "interval": 30,
+    "states": {
+      "warning": 25,
+      "critical": 10
     },
-    "custom/media-now-playing": {
-      "exec": "~/.config/waybar/custom_modules/media/media-now-playing.sh",
-      "escape": true,
-      "tooltip": false,
-      "on-click": "playerctl play-pause",
-      "on-click-middle": "playerctl previous",
-      "on-click-right": "playerctl next"},
-    "custom/media-animation": {
-      "exec": "~/.config/waybar/custom_modules/media/media-animation.sh",
-      "tooltip": false},
-    "custom/media-time": {
-      "exec": "~/.config/waybar/custom_modules/media/media-time.sh",
-      "escape": true,
-      "interval": 1,
-      "tooltip": false}
-
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-full": "󰁹 {capacity}%",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+  },
+  "cpu": {
+    "interval": 5,
+    "format": "CPU {usage}%",
+    "tooltip": true
+  },
+  "memory": {
+    "interval": 10,
+    "format": "RAM {used:0.1f}G · {percentage}%",
+    "tooltip-format": "Memory used: {used:0.2f} GiB of {total:0.2f} GiB",
+    "on-click": "ghostty --title=SystemMonitor -e top"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  }
 }

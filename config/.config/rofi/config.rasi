@@ -1,0 +1,109 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    drun-display-format: "{name}";
+    display-drun: "Applications";
+    display-run: "Command";
+    display-window: "Windows";
+    matching: "fuzzy";
+    sorting-method: "levenshtein";
+    sort: true;
+    hover-select: false;
+    click-to-exit: true;
+    terminal: "ghostty";
+    font: "Inter 13";
+    location: 0;
+    anchor: "center";
+    yoffset: 0;
+    xoffset: 0;
+    width: 640;
+    lines: 7;
+    columns: 1;
+    line-margin: 0;
+    line-padding: 3;
+    padding: 0;
+    border-radius: 0;
+    transparency: "real";
+}
+
+* {
+    text-color: #f2f4f7;
+    background-color: transparent;
+    border-color: #ffffff1b;
+    font: "Inter 13";
+}
+
+window {
+    width: 640px;
+    padding: 20px;
+    border: 1px;
+    border-radius: 20px;
+    border-color: #ffffff1b;
+    background-color: #171a22ed;
+}
+
+mainbox {
+    spacing: 14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 11px 14px;
+    spacing: 10px;
+    border: 1px;
+    border-radius: 13px;
+    border-color: #ffffff13;
+    background-color: #ffffff0a;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: #b6c9ed;
+    enabled: true;
+}
+
+entry {
+    placeholder: "Search apps and commands";
+    placeholder-color: #8e96a5;
+    text-color: #f2f4f7;
+    cursor: text;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    spacing: 4px;
+    fixed-height: true;
+    scrollbar: false;
+    layout: vertical;
+}
+
+element {
+    padding: 8px 10px;
+    spacing: 10px;
+    border-radius: 10px;
+    background-color: transparent;
+}
+
+element normal.normal {
+    text-color: #e5e8ee;
+}
+
+element alternate.normal {
+    text-color: #e5e8ee;
+}
+
+element selected.normal {
+    text-color: #171a22;
+    background-color: #b6c9ed;
+}
+
+element-icon {
+    size: 22px;
+    cursor: inherit;
+}
+
+element-text {
+    vertical-align: 0.5;
+    cursor: inherit;
+}

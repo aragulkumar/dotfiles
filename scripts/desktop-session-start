@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+uid="$(id -u)"
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}"
+log_file="$cache_dir/dotfiles-desktop-session.log"
+mkdir -p "$cache_dir"
+
+start_once() {
+  local matcher="$1" process="$2" pattern
+  shift
+  shift
+  pattern="(^|/|[[:space:]])${matcher}([[:space:]]|$)"
+
+  if ! command -v "$process" >/dev/null 2>&1; then
+    printf '[skip] %s is not installed\n' "$process" >> "$log_file"
+    return 0
+  fi
+  if pgrep -u "$uid" -f "$pattern" >/dev/null 2>&1; then
+    return 0
+  fi
+
+  printf '[start] %s\n' "$process" >> "$log_file"
+  if command -v uwsm >/dev/null 2>&1; then
+    (uwsm app -- "$process" "$@" >> "$log_file" 2>&1) &
+  else
+    ("$process" "$@" >> "$log_file" 2>&1) &
+  fi
+}
+
+start_once awww-daemon awww-daemon
+start_once waybar waybar
+start_once mako mako
+start_once hypridle hypridle
+start_once nwg-dock-hyprland nwg-dock-hyprland -r -p bottom -i 48 -mb 8 -c 'rofi -show drun' -w 10
+start_once 'wl-paste.*--type text.*cliphist store' wl-paste --type text --watch cliphist store
+start_once 'wl-paste.*--type image.*cliphist store' wl-paste --type image --watch cliphist store
+
+if [[ -n "${DOTFILES_WALLPAPER:-}" && -f "${DOTFILES_WALLPAPER}" ]] && command -v awww >/dev/null 2>&1; then
+  (
+    for _ in {1..20}; do
+      if awww query >/dev/null 2>&1; then
+        awww img "$DOTFILES_WALLPAPER" --transition-type fade --transition-duration 1
+        exit
+      fi
+      sleep 0.25
+    done
+    printf '[warn] awww did not become ready; wallpaper was not changed\n' >> "$log_file"
+  ) >> "$log_file" 2>&1 &
+fi

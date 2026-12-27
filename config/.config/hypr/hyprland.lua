@@ -51,8 +51,8 @@ local runner = "rofi -show run"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-  hl.exec_cmd("waybar")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
+  hl.exec_cmd("$HOME/.local/bin/dotfiles-desktop-start")
   end)
 
 
@@ -92,15 +92,15 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
-    general = { gaps_out = { top = 0, right = 0, bottom = 0, left = 0 },
-        gaps_in  = { top = 0, right = 0, bottom = 0, left = 0 },
+    general = { gaps_out = { top = 8, right = 8, bottom = 10, left = 8 },
+        gaps_in  = { top = 6, right = 6, bottom = 6, left = 6 },
 
 
-        border_size = 0,
+        border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {"rgba(b6c9edcc)", "rgba(8e9fbdaa)"}, angle = 30 },
+            inactive_border = "rgba(777f9160)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -113,25 +113,25 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 1,
-        rounding_power = 1,
+        rounding       = 14,
+        rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 0.75,
+        active_opacity   = 1.0,
         inactive_opacity = 1.0,
 
         shadow = {
             enabled      = true,
-            range        = 4,
+            range        = 14,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = "rgba(05070ccc)",
         },
 
         blur = {
-            enabled   = false,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
+            enabled   = true,
+            size      = 5,
+            passes    = 2,
+            vibrancy  = 0.12,
         },
     },
 
@@ -213,8 +213,8 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
-        disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        force_default_wallpaper = 0,
+        disable_hyprland_logo   = true,
     },
 })
 
@@ -307,6 +307,9 @@ end
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
+-- Lock screen
+hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
+
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
@@ -392,4 +395,13 @@ hl.window_rule({
     name    = "ghostty-opacity",
     match   = { class = "^(com.mitchellh.ghostty)$" },
     opacity = "1.0 override 1.0 override",
+})
+
+-- Glass surfaces: blur is restricted to the status bar and dock layers.
+hl.layer_rule({
+    name = "liquid-glass-panels",
+    match = { namespace = "^(waybar|nwg-dock-hyprland|mako|rofi)$" },
+    blur = true,
+    ignore_alpha = 0,
+    blur_popups = true,
 })
