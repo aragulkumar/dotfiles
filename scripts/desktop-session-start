@@ -7,7 +7,8 @@ log_file="$cache_dir/dotfiles-desktop-session.log"
 mkdir -p "$cache_dir"
 
 start_once() {
-  local matcher="$1" process="$2" pattern
+  local matcher="$1" process="$2" app_id="$3" pattern
+  shift
   shift
   shift
   pattern="(^|/|[[:space:]])${matcher}([[:space:]]|$)"
@@ -20,21 +21,22 @@ start_once() {
     return 0
   fi
 
+  app_id="dotfiles-${app_id}"
   printf '[start] %s\n' "$process" >> "$log_file"
   if command -v uwsm >/dev/null 2>&1; then
-    (uwsm app -- "$process" "$@" >> "$log_file" 2>&1) &
+    uwsm app -t service -a "$app_id" -- "$process" "$@" >> "$log_file" 2>&1
   else
     ("$process" "$@" >> "$log_file" 2>&1) &
   fi
 }
 
-start_once awww-daemon awww-daemon
-start_once waybar waybar
-start_once mako mako
-start_once hypridle hypridle
-start_once nwg-dock-hyprland nwg-dock-hyprland -r -p bottom -i 48 -mb 8 -c 'rofi -show drun' -w 10
-start_once 'wl-paste.*--type text.*cliphist store' wl-paste --type text --watch cliphist store
-start_once 'wl-paste.*--type image.*cliphist store' wl-paste --type image --watch cliphist store
+start_once awww-daemon awww-daemon wallpaper
+start_once waybar waybar bar
+start_once mako mako notifications
+start_once hypridle hypridle idle
+start_once nwg-dock-hyprland nwg-dock-hyprland dock -r -p bottom -i 48 -mb 8 -c 'rofi -show drun' -w 10
+start_once 'wl-paste.*--type text.*cliphist store' wl-paste clipboard-text --type text --watch cliphist store
+start_once 'wl-paste.*--type image.*cliphist store' wl-paste clipboard-image --type image --watch cliphist store
 
 if [[ -n "${DOTFILES_WALLPAPER:-}" && -f "${DOTFILES_WALLPAPER}" ]] && command -v awww >/dev/null 2>&1; then
   (

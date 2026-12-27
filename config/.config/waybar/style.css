@@ -51,7 +51,7 @@ window#waybar > box {
 #workspaces button.active {
   color: #151922;
   background: @accent;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 #workspaces button.urgent {
