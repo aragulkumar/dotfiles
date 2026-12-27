@@ -27,6 +27,30 @@ configuration {
 }
 
 * {
+    background: #121318;
+    foreground: #e3e1e9;
+    lightbg: #1f1f25;
+    lightfg: #c6c5d0;
+    blue: #b8c4ff;
+    red: #ffb4ab;
+    normal-background: transparent;
+    normal-foreground: #e3e1e9;
+    alternate-normal-background: transparent;
+    alternate-normal-foreground: #e3e1e9;
+    selected-normal-background: #b8c4ff;
+    selected-normal-foreground: #1f2c61;
+    active-background: #1f1f25;
+    active-foreground: #b8c4ff;
+    alternate-active-background: #1f1f25;
+    alternate-active-foreground: #b8c4ff;
+    selected-active-background: #b8c4ff;
+    selected-active-foreground: #1f2c61;
+    urgent-background: transparent;
+    urgent-foreground: #ffb4ab;
+    alternate-urgent-background: transparent;
+    alternate-urgent-foreground: #ffb4ab;
+    selected-urgent-background: #ffb4ab;
+    selected-urgent-foreground: #690005;
     text-color: #e3e1e9;
     background-color: transparent;
     border-color: #90909a30;

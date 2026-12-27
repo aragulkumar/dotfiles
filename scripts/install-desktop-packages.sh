@@ -2,5 +2,6 @@
 set -euo pipefail
 
 # The existing desktop already has Hyprland, Waybar, Rofi, Ghostty, Mako,
-# Hypridle, and awww. These are the two selected additions for lock and dock.
-sudo pacman -S --needed hyprlock nwg-dock-hyprland
+# Hypridle, awww, btop, and NetworkManager. Ensure the lock screen, dock,
+# detailed resource monitor, and NetworkManager tray applet are available.
+sudo pacman -S --needed hyprlock nwg-dock-hyprland btop network-manager-applet

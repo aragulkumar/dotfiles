@@ -9,7 +9,6 @@
   "modules-left": ["custom/launcher", "hyprland/window", "hyprland/workspaces"],
   "modules-center": ["clock"],
   "modules-right": [
-    "network",
     "bluetooth",
     "pulseaudio",
     "custom/brightness",
@@ -56,17 +55,6 @@
     },
     "on-click": "rofi -show drun"
   },
-  "network": {
-    "interval": 5,
-    "format": "{icon}",
-    "format-wifi": "󰖩",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "󰖪",
-    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
-    "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
-    "tooltip-format-ethernet": "Ethernet · {ipaddr}",
-    "on-click": "ghostty --title=Network -e nmtui"
-  },
   "bluetooth": {
     "format": "󰂯",
     "format-disabled": "",
@@ -108,13 +96,14 @@
   "cpu": {
     "interval": 5,
     "format": "CPU {usage}%",
-    "tooltip": true
+    "tooltip": true,
+    "on-click": "ghostty --title=ResourceMonitor -e btop"
   },
   "memory": {
     "interval": 10,
     "format": "RAM {used:0.1f}G · {percentage}%",
     "tooltip-format": "Memory used: {used:0.2f} GiB of {total:0.2f} GiB",
-    "on-click": "ghostty --title=SystemMonitor -e top"
+    "on-click": "ghostty --title=ResourceMonitor -e btop"
   },
   "tray": {
     "icon-size": 16,

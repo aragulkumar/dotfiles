@@ -77,7 +77,11 @@ The desktop keeps Hyprland and the existing keybinds, terminal workflow, GTK
 theme, icon theme, and cursor theme. Its user interface is provided by:
 
 - **Waybar** for the rounded top status bar, workspaces, clock, tray, audio,
-  network, Bluetooth, battery, brightness, CPU, and RAM.
+  Bluetooth, battery, brightness, and compact CPU/RAM readings.
+- **NetworkManager applet** for the Wi-Fi connection status and connection menu
+  in Waybar's system tray.
+- **btop** for full CPU, memory, process, and network graphs, opened from the
+  CPU or RAM indicator in Waybar.
 - **Rofi** for the centered application and command launcher.
 - **nwg-dock-hyprland** for the bottom application dock, hidden until the
   pointer reaches the bottom edge.
@@ -102,10 +106,9 @@ application windows stay opaque for text clarity.
 
 The old Modus checkout and its configuration are left on disk. The Hyprland
 session starter no longer launches it. Run `scripts/install-desktop-packages.sh`
-to install the two missing Arch packages (`hyprlock` and
-`nwg-dock-hyprland`), then run `./install.sh --desktop-only` to link only the
-desktop configs and helper scripts. This mode leaves shell and other dotfiles
-alone.
+to ensure Hyprlock, nwg-dock-hyprland, btop, and the NetworkManager applet are
+installed, then run `./install.sh --desktop-only` to link only the desktop
+configs and helper scripts. This mode leaves shell and other dotfiles alone.
 The starter at `~/.local/bin/dotfiles-desktop-start` launches each component
 independently and logs startup details to
 `~/.cache/dotfiles-desktop-session.log`. If one optional program is missing,
