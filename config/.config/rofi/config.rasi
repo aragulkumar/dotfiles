@@ -11,7 +11,7 @@ configuration {
     hover-select: false;
     click-to-exit: true;
     terminal: "ghostty";
-    font: "SF Pro Text 13";
+    font: "SF Pro Rounded 13";
     location: 0;
     anchor: "center";
     yoffset: 0;
@@ -27,19 +27,19 @@ configuration {
 }
 
 * {
-    text-color: #f2f4f7;
+    text-color: #e3e1e9;
     background-color: transparent;
-    border-color: #ffffff1b;
-    font: "SF Pro Text 13";
+    border-color: #90909a30;
+    font: "SF Pro Rounded 13";
 }
 
 window {
     width: 620px;
     padding: 22px;
     border: 1px;
-    border-radius: 22px;
-    border-color: #ffffff1b;
-    background-color: #171a22f0;
+    border-radius: 20px;
+    border-color: #90909a30;
+    background-color: #12131899;
 }
 
 mainbox {
@@ -51,21 +51,21 @@ inputbar {
     padding: 11px 14px;
     spacing: 10px;
     border: 1px;
-    border-radius: 13px;
-    border-color: #ffffff13;
-    background-color: #ffffff0a;
+    border-radius: 12px;
+    border-color: #90909a1a;
+    background-color: #e3e1e90a;
     children: [ prompt, entry ];
 }
 
 prompt {
-    text-color: #c4d1ec;
+    text-color: #b8c4ff;
     enabled: true;
 }
 
 entry {
     placeholder: "Search apps and commands";
-    placeholder-color: #8e96a5;
-    text-color: #f2f4f7;
+    placeholder-color: #c6c5d0;
+    text-color: #e3e1e9;
     cursor: text;
 }
 
@@ -81,21 +81,21 @@ listview {
 element {
     padding: 8px 10px;
     spacing: 10px;
-    border-radius: 10px;
+    border-radius: 8px;
     background-color: transparent;
 }
 
 element normal.normal {
-    text-color: #e5e8ee;
+    text-color: #e3e1e9;
 }
 
 element alternate.normal {
-    text-color: #e5e8ee;
+    text-color: #e3e1e9;
 }
 
 element selected.normal {
-    text-color: #171a22;
-    background-color: #c4d1ec;
+    text-color: #1f2c61;
+    background-color: #b8c4ff;
 }
 
 element-icon {

@@ -84,13 +84,17 @@ theme, icon theme, and cursor theme. Its user interface is provided by:
 - **Mako** for notifications.
 - **Hypridle + Hyprlock** for idle handling, suspend locking, and the blurred
   lock screen.
-- **Ghostty + Zellij** for the terminal and multiplexer, using a shared
-  graphite, silver, and muted blue palette.
+- **Ghostty + Zellij** for the terminal and multiplexer, using the shared
+  Modus graphite, silver, and lavender palette.
 - **awww** for wallpaper rendering. Wallpaper content is user-selected and is
   not copied from another desktop project.
 
-The MacTahoe dark GTK, icon, and cursor themes and SF Pro / JetBrains Mono
-fonts are already installed on this machine, so the setup reuses them. Nemo
+The Modus files supply the shared dark Material palette, glass opacity tiers,
+and 8/12/16/20 px radius scale. The managed desktop uses a 50% Waybar panel,
+35% dock, 60% launcher and notification surfaces, lavender selected states,
+silver outlines, and SF Pro Rounded typography. The MacTahoe dark GTK, icon,
+and cursor themes and JetBrains Mono font are already installed, so the setup
+reuses them. Nemo
 keeps its existing icon view, hidden-file preference, and sidebar. Hyprland
 blur is limited to the Waybar, dock, notification, and launcher layers;
 application windows stay opaque for text clarity.

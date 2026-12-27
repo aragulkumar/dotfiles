@@ -1,18 +1,19 @@
-@define-color ink #f2f4f7;
-@define-color muted #aab1bf;
-@define-color glass rgba(19, 22, 29, 0.90);
-@define-color glass-soft rgba(255, 255, 255, 0.045);
-@define-color glass-hover rgba(255, 255, 255, 0.10);
-@define-color line rgba(255, 255, 255, 0.12);
-@define-color accent #c4d1ec;
-@define-color warning #e8bd85;
-@define-color critical #e58d91;
+@define-color ink #e3e1e9;
+@define-color muted #c6c5d0;
+@define-color glass rgba(18, 19, 24, 0.50);
+@define-color glass-hover rgba(227, 225, 233, 0.10);
+@define-color glass-active rgba(227, 225, 233, 0.50);
+@define-color glass-selected rgba(184, 196, 255, 0.18);
+@define-color line rgba(144, 144, 154, 0.18);
+@define-color accent #b8c4ff;
+@define-color warning #b8cf84;
+@define-color critical #ffb4ab;
 
 * {
   border: none;
   border-radius: 0;
   min-height: 0;
-  font-family: "SF Pro Text", Inter, "JetBrainsMono Nerd Font Propo";
+  font-family: "SF Pro Rounded", Inter, "JetBrainsMono Nerd Font Propo";
   font-size: 12px;
   font-weight: 500;
 }
@@ -21,8 +22,8 @@ window#waybar {
   color: @ink;
   background: @glass;
   border: 1px solid @line;
-  border-radius: 17px;
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
 }
 
 window#waybar > box {
@@ -36,7 +37,8 @@ window#waybar > box {
 #workspaces button {
   color: @muted;
   background: transparent;
-  border-radius: 10px;
+  border: 1px solid rgba(144, 144, 154, 0.10);
+  border-radius: 8px;
   min-width: 20px;
   padding: 0 9px;
   margin: 5px 2px;
@@ -50,14 +52,15 @@ window#waybar > box {
 }
 
 #workspaces button.active {
-  color: #171a21;
-  background: @accent;
+  color: @ink;
+  background: @glass-selected;
+  border-color: rgba(184, 196, 255, 0.50);
   font-weight: 600;
 }
 
 #custom-launcher {
   color: @accent;
-  font-family: "SF Pro";
+  font-family: "SF Pro Rounded";
   font-size: 17px;
   padding: 0 11px 1px 4px;
   margin: 4px 3px;
@@ -78,6 +81,12 @@ window#waybar > box {
 }
 
 #clock {
+  color: @ink;
+  background: rgba(18, 19, 24, 0.72);
+  border: 1px solid @line;
+  border-radius: 999px;
+  padding: 0 16px;
+  margin: 3px 0;
   font-weight: 600;
   letter-spacing: 0.2px;
 }
@@ -91,11 +100,11 @@ window#waybar > box {
 #memory,
 #tray {
   color: @ink;
-  background: @glass-soft;
-  border: 1px solid rgba(255, 255, 255, 0.045);
-  border-radius: 9px;
-  padding: 3px 9px;
-  margin: 5px 3px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 3px 8px;
+  margin: 4px 2px;
 }
 
 #network:hover,
@@ -106,6 +115,17 @@ window#waybar > box {
 #cpu:hover,
 #memory:hover {
   background: @glass-hover;
+  border-color: @line;
+}
+
+#network:active,
+#bluetooth:active,
+#pulseaudio:active,
+#custom-brightness:active,
+#battery:active,
+#cpu:active,
+#memory:active {
+  background: @glass-active;
 }
 
 #battery.warning {
@@ -123,9 +143,9 @@ window#waybar > box {
 
 tooltip {
   color: @ink;
-  background: rgba(20, 23, 30, 0.96);
+  background: rgba(18, 19, 24, 0.80);
   border: 1px solid @line;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 tooltip label {

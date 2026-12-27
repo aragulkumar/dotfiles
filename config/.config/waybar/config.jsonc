@@ -51,7 +51,7 @@
     "calendar": {
       "mode": "month",
       "format": {
-        "today": "<span color='#b6c9ed'><b>{}</b></span>"
+        "today": "<span color='#b8c4ff'><b>{}</b></span>"
       }
     },
     "on-click": "rofi -show drun"

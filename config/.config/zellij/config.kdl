@@ -34,6 +34,25 @@ load_plugins {
         role "link"
     }
 }
+
+// Modus-derived graphite and lavender palette shared with Ghostty and Waybar.
+themes {
+    modus-glass {
+        fg "#e3e1e9"
+        bg "#121318"
+        black "#0d0e13"
+        red "#ffb2b9"
+        green "#95d5a7"
+        yellow "#b8cf84"
+        blue "#b8c4ff"
+        magenta "#e4b7f3"
+        cyan "#82d3e2"
+        white "#e3e1e9"
+        orange "#e4bad9"
+    }
+}
+theme "modus-glass"
+
 web_client {
     font "monospace"
 }
