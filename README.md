@@ -89,11 +89,12 @@ theme, icon theme, and cursor theme. Its user interface is provided by:
 - **awww** for wallpaper rendering. Wallpaper content is user-selected and is
   not copied from another desktop project.
 
-The Modus files supply the shared dark Material palette, glass opacity tiers,
-and 8/12/16/20 px radius scale. The managed desktop uses a 50% Waybar panel,
-35% dock, 60% launcher and notification surfaces, lavender selected states,
-silver outlines, and SF Pro Rounded typography. The MacTahoe dark GTK, icon,
-and cursor themes and JetBrains Mono font are already installed, so the setup
+Modus supplies the shared dark Material palette, glass opacity tiers, and
+8/12/16/20 px radius scale. The desktop keeps its Apple-style top bar,
+Spotlight launcher, and auto-hidden dock, with a 50% Waybar panel, 35% dock,
+60% launcher and notification surfaces, lavender selected states, silver
+outlines, and SF Pro Rounded typography. The MacTahoe dark GTK, icon, and
+cursor themes and JetBrains Mono font are already installed, so the setup
 reuses them. Nemo
 keeps its existing icon view, hidden-file preference, and sidebar. Hyprland
 blur is limited to the Waybar, dock, notification, and launcher layers;

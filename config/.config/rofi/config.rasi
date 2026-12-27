@@ -35,7 +35,7 @@ configuration {
 
 window {
     width: 620px;
-    padding: 22px;
+    padding: 20px;
     border: 1px;
     border-radius: 20px;
     border-color: #90909a30;
@@ -43,13 +43,13 @@ window {
 }
 
 mainbox {
-    spacing: 14px;
+    spacing: 12px;
     children: [ inputbar, listview ];
 }
 
 inputbar {
-    padding: 11px 14px;
-    spacing: 10px;
+    padding: 12px 16px;
+    spacing: 8px;
     border: 1px;
     border-radius: 12px;
     border-color: #90909a1a;
@@ -79,7 +79,7 @@ listview {
 }
 
 element {
-    padding: 8px 10px;
+    padding: 8px 12px;
     spacing: 10px;
     border-radius: 8px;
     background-color: transparent;
