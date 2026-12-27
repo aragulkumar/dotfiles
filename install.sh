@@ -122,6 +122,7 @@ is_desktop_mapping() {
     "config/.config/nwg-dock-hyprland|.config/nwg-dock-hyprland"|\
     "config/.cache/nwg-dock-pinned|.cache/nwg-dock-pinned"|\
     "config/.config/gtk-3.0/settings.ini|.config/gtk-3.0/settings.ini"|\
+    "config/.config/zellij|.config/zellij"|\
     "config/.config/ghostty/config|.config/ghostty/config"|\
     "scripts/desktop-session-start|.local/bin/dotfiles-desktop-start"|\
     "scripts/waybar-brightness|.local/bin/dotfiles-waybar-brightness")

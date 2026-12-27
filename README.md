@@ -20,7 +20,7 @@ dotfiles/
 │       ├── rofi/          # Spotlight-style application launcher
 │       ├── mako/          # Notification daemon styling
 │       ├── nwg-dock-hyprland/ # Floating application dock
-│       ├── gtk-3.0/        # Shared GTK theme, icon, and cursor selection
+│       ├── gtk-3.0/        # Shared GTK theme, icon, cursor, and font selection
 │       ├── kitty/         # Kitty terminal
 │       └── zellij/        # Zellij multiplexer
 ├── shell/
@@ -79,17 +79,21 @@ theme, icon theme, and cursor theme. Its user interface is provided by:
 - **Waybar** for the rounded top status bar, workspaces, clock, tray, audio,
   network, Bluetooth, battery, brightness, CPU, and RAM.
 - **Rofi** for the centered application and command launcher.
-- **nwg-dock-hyprland** for the bottom application dock.
+- **nwg-dock-hyprland** for the bottom application dock, hidden until the
+  pointer reaches the bottom edge.
 - **Mako** for notifications.
 - **Hypridle + Hyprlock** for idle handling, suspend locking, and the blurred
   lock screen.
-- **Ghostty** for the terminal; its existing Zellij-on-open workflow remains.
+- **Ghostty + Zellij** for the terminal and multiplexer, using a shared
+  graphite, silver, and muted blue palette.
 - **awww** for wallpaper rendering. Wallpaper content is user-selected and is
   not copied from another desktop project.
 
-The MacTahoe dark GTK, icon, and cursor themes and Inter / JetBrains Mono fonts
-are already installed on this machine, so the setup reuses them. Hyprland blur
-is limited to UI layers; application windows stay opaque for text clarity.
+The MacTahoe dark GTK, icon, and cursor themes and SF Pro / JetBrains Mono
+fonts are already installed on this machine, so the setup reuses them. Nemo
+keeps its existing icon view, hidden-file preference, and sidebar. Hyprland
+blur is limited to the Waybar, dock, notification, and launcher layers;
+application windows stay opaque for text clarity.
 
 The old Modus checkout and its configuration are left on disk. The Hyprland
 session starter no longer launches it. Run `scripts/install-desktop-packages.sh`

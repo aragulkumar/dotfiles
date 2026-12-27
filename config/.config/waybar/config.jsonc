@@ -6,7 +6,7 @@
   "spacing": 8,
   "exclusive": true,
   "reload_style_on_change": true,
-  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-left": ["custom/launcher", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
   "modules-right": [
     "network",
@@ -28,6 +28,13 @@
     "persistent-workspaces": {
       "*": 5
     }
+  },
+  "custom/launcher": {
+    "exec": "printf ''",
+    "interval": "once",
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "rofi -show drun -show-icons"
   },
   "hyprland/window": {
     "format": "{title}",

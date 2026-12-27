@@ -497,19 +497,19 @@ web_client {
 keybinds primary="Alt" secondary="Ctrl Alt"
 
 themes {
-    black-white {
-        fg 255 255 255
-        bg 0 0 0
-        black 0 0 0
-        red 255 85 85
-        green 80 250 123
-        yellow 241 250 140
-        blue 98 114 164
-        magenta 255 121 198
-        orange 255 184 108
-        cyan 139 233 253
-        white 255 255 255
+    tahoe-graphite {
+        fg 239 242 247
+        bg 22 25 32
+        black 17 19 24
+        red 225 137 145
+        green 161 194 174
+        yellow 226 190 139
+        blue 180 199 235
+        magenta 190 181 220
+        orange 222 169 132
+        cyan 153 193 201
+        white 220 225 234
     }
 }
 
-theme "black-white"
+theme "tahoe-graphite"

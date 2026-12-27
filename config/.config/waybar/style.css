@@ -1,10 +1,10 @@
 @define-color ink #f2f4f7;
 @define-color muted #aab1bf;
-@define-color glass rgba(20, 23, 30, 0.86);
-@define-color glass-soft rgba(255, 255, 255, 0.055);
-@define-color glass-hover rgba(255, 255, 255, 0.11);
-@define-color line rgba(255, 255, 255, 0.105);
-@define-color accent #b6c9ed;
+@define-color glass rgba(19, 22, 29, 0.90);
+@define-color glass-soft rgba(255, 255, 255, 0.045);
+@define-color glass-hover rgba(255, 255, 255, 0.10);
+@define-color line rgba(255, 255, 255, 0.12);
+@define-color accent #c4d1ec;
 @define-color warning #e8bd85;
 @define-color critical #e58d91;
 
@@ -12,7 +12,7 @@
   border: none;
   border-radius: 0;
   min-height: 0;
-  font-family: Inter, "JetBrainsMono Nerd Font Propo";
+  font-family: "SF Pro Text", Inter, "JetBrainsMono Nerd Font Propo";
   font-size: 12px;
   font-weight: 500;
 }
@@ -21,7 +21,8 @@ window#waybar {
   color: @ink;
   background: @glass;
   border: 1px solid @line;
-  border-radius: 15px;
+  border-radius: 17px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.22);
 }
 
 window#waybar > box {
@@ -29,13 +30,13 @@ window#waybar > box {
 }
 
 #workspaces {
-  padding: 0 2px;
+  padding: 0 3px;
 }
 
 #workspaces button {
   color: @muted;
   background: transparent;
-  border-radius: 9px;
+  border-radius: 10px;
   min-width: 20px;
   padding: 0 9px;
   margin: 5px 2px;
@@ -49,9 +50,21 @@ window#waybar > box {
 }
 
 #workspaces button.active {
-  color: #151922;
+  color: #171a21;
   background: @accent;
   font-weight: 600;
+}
+
+#custom-launcher {
+  color: @accent;
+  font-family: "SF Pro";
+  font-size: 17px;
+  padding: 0 11px 1px 4px;
+  margin: 4px 3px;
+}
+
+#custom-launcher:hover {
+  color: @ink;
 }
 
 #workspaces button.urgent {
@@ -66,7 +79,7 @@ window#waybar > box {
 
 #clock {
   font-weight: 600;
-  letter-spacing: 0.15px;
+  letter-spacing: 0.2px;
 }
 
 #network,

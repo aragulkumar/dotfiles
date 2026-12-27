@@ -2,11 +2,27 @@
 command = /usr/bin/zellij
 
 # Terminal colors and transparency
-background = #151820
-foreground = #edf0f5
-cursor-color = #b6c9ed
+background = #161920
+foreground = #eff2f7
+cursor-color = #c4d1ec
 selection-background = #3c4558
 selection-foreground = #f5f6f8
+palette = 0=#111318
+palette = 1=#e18991
+palette = 2=#a1c2ae
+palette = 3=#e2be8b
+palette = 4=#b4c7eb
+palette = 5=#beb5dc
+palette = 6=#99c1c9
+palette = 7=#dce1ea
+palette = 8=#777f8b
+palette = 9=#efabb0
+palette = 10=#bdd7c5
+palette = 11=#efd6ae
+palette = 12=#cbd8f3
+palette = 13=#d8d1eb
+palette = 14=#b6d5da
+palette = 15=#f5f6f8
 background-opacity = 0.88
 background-opacity-cells = true
 background-blur = true

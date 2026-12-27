@@ -11,12 +11,12 @@ configuration {
     hover-select: false;
     click-to-exit: true;
     terminal: "ghostty";
-    font: "Inter 13";
+    font: "SF Pro Text 13";
     location: 0;
     anchor: "center";
     yoffset: 0;
     xoffset: 0;
-    width: 640;
+    width: 620;
     lines: 7;
     columns: 1;
     line-margin: 0;
@@ -30,16 +30,16 @@ configuration {
     text-color: #f2f4f7;
     background-color: transparent;
     border-color: #ffffff1b;
-    font: "Inter 13";
+    font: "SF Pro Text 13";
 }
 
 window {
-    width: 640px;
-    padding: 20px;
+    width: 620px;
+    padding: 22px;
     border: 1px;
-    border-radius: 20px;
+    border-radius: 22px;
     border-color: #ffffff1b;
-    background-color: #171a22ed;
+    background-color: #171a22f0;
 }
 
 mainbox {
@@ -58,7 +58,7 @@ inputbar {
 }
 
 prompt {
-    text-color: #b6c9ed;
+    text-color: #c4d1ec;
     enabled: true;
 }
 
@@ -95,7 +95,7 @@ element alternate.normal {
 
 element selected.normal {
     text-color: #171a22;
-    background-color: #b6c9ed;
+    background-color: #c4d1ec;
 }
 
 element-icon {

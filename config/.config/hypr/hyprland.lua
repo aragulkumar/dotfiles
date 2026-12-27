@@ -99,7 +99,7 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(b6c9edcc)", "rgba(8e9fbdaa)"}, angle = 30 },
+            active_border   = { colors = {"rgba(c4d1eccc)", "rgba(8e9fbdaa)"}, angle = 30 },
             inactive_border = "rgba(777f9160)",
         },
 
@@ -113,7 +113,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 14,
+        rounding       = 16,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -397,11 +397,10 @@ hl.window_rule({
     opacity = "1.0 override 1.0 override",
 })
 
--- Glass surfaces: blur is restricted to the status bar and dock layers.
+-- Glass surfaces: blur is restricted to the status bar, dock, notifications, and launcher.
 hl.layer_rule({
     name = "liquid-glass-panels",
-    match = { namespace = "^(waybar|nwg-dock-hyprland|mako|rofi)$" },
+    match = { namespace = "^(waybar|nwg-dock|notifications|rofi)$" },
     blur = true,
-    ignore_alpha = 0,
     blur_popups = true,
 })

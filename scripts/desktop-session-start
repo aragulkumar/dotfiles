@@ -34,7 +34,7 @@ start_once awww-daemon awww-daemon wallpaper
 start_once waybar waybar bar
 start_once mako mako notifications
 start_once hypridle hypridle idle
-start_once nwg-dock-hyprland nwg-dock-hyprland dock -r -p bottom -i 48 -mb 8 -c 'rofi -show drun' -w 10
+start_once nwg-dock-hyprland nwg-dock-hyprland dock -d -p bottom -i 48 -mb 10 -hd 16 -c 'rofi -show drun -show-icons' -w 10
 start_once 'wl-paste.*--type text.*cliphist store' wl-paste clipboard-text --type text --watch cliphist store
 start_once 'wl-paste.*--type image.*cliphist store' wl-paste clipboard-image --type image --watch cliphist store
 

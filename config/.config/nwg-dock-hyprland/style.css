@@ -1,18 +1,19 @@
 window {
-  background: rgba(20, 23, 30, 0.88);
-  border-radius: 20px;
+  background: rgba(18, 21, 28, 0.82);
+  border-radius: 22px;
   border-style: solid;
   border-width: 1px;
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
 }
 
 #box {
-  padding: 9px 12px;
+  padding: 10px 13px;
 }
 
 #active {
   border-bottom: solid 2px;
-  border-color: rgba(182, 201, 237, 0.88);
+  border-color: rgba(196, 209, 236, 0.9);
 }
 
 button,
@@ -24,9 +25,9 @@ image {
 }
 
 button {
-  padding: 5px;
-  margin-left: 3px;
-  margin-right: 3px;
+  padding: 6px;
+  margin-left: 4px;
+  margin-right: 4px;
 }
 
 button:hover {
