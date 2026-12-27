@@ -17,6 +17,7 @@ gnome-themes-extra
 grub
 hyprland
 hyprpolkitagent
+hyprshot
 imv
 intel-ucode
 kitty

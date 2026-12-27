@@ -310,6 +310,12 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 -- Lock screen
 hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
 
+-- Screenshots: save to Pictures/Screenshots and copy to the clipboard.
+local screenshotDir = "$HOME/Pictures/Screenshots"
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region -o " .. screenshotDir))
+hl.bind("SUPER + Print", hl.dsp.exec_cmd("hyprshot -m output -o " .. screenshotDir))
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("hyprshot -m window -m active -o " .. screenshotDir))
+
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))

@@ -82,6 +82,9 @@ theme, icon theme, and cursor theme. Its user interface is provided by:
   in Waybar's system tray.
 - **btop** for full CPU, memory, process, and network graphs, opened from the
   CPU or RAM indicator in Waybar.
+- **Hyprshot** for screenshots: Print selects a region, Super+Print captures
+  the monitor, and Ctrl+Print captures the active window. Captures save under
+  `~/Pictures/Screenshots` and copy to the clipboard.
 - **Rofi** for the centered application and command launcher.
 - **nwg-dock-hyprland** for the bottom application dock, hidden until the
   pointer reaches the bottom edge.
@@ -106,9 +109,10 @@ application windows stay opaque for text clarity.
 
 The old Modus checkout and its configuration are left on disk. The Hyprland
 session starter no longer launches it. Run `scripts/install-desktop-packages.sh`
-to ensure Hyprlock, nwg-dock-hyprland, btop, and the NetworkManager applet are
-installed, then run `./install.sh --desktop-only` to link only the desktop
-configs and helper scripts. This mode leaves shell and other dotfiles alone.
+to ensure Hyprlock, nwg-dock-hyprland, Hyprshot, btop, and the NetworkManager
+applet are installed, then run `./install.sh --desktop-only` to link only the
+desktop configs and helper scripts. This mode leaves shell and other dotfiles
+alone.
 The starter at `~/.local/bin/dotfiles-desktop-start` launches each component
 independently and logs startup details to
 `~/.cache/dotfiles-desktop-session.log`. If one optional program is missing,
