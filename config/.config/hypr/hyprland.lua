@@ -404,3 +404,7 @@ hl.layer_rule({
     blur = true,
     blur_popups = true,
 })
+
+-- Lid switch: lock and turn display off without suspending the system.
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd([[loginctl lock-session && sleep 0.5 && hyprctl dispatch dpms off]]), { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd([[hyprctl dispatch dpms on]]), { locked = true })
