@@ -1,1 +1,8 @@
+# Private: name, email, credential helpers, signing keys
 git/.gitconfig
+
+# Generated or leftover files
+__pycache__/
+*.pyc
+*.bak
+*.bak.*

@@ -1,0 +1,17 @@
+// HyprDash layout: FETCH + PROCESSOR stacked on the left, GPU on the right.
+// Zellij expands $HOME in `command`; panel-runner.sh finds the panels beside itself.
+layout {
+    pane split_direction="vertical" {
+        pane split_direction="horizontal" size="47%" {
+            pane name="FETCH" size="55%" command="$HOME/.config/hyprdash/fetch-panel.sh"
+
+            pane name="PROCESSOR" command="$HOME/.config/hyprdash/panel-runner.sh" {
+                args "cpu_panel.py"
+            }
+        }
+
+        pane name="GPU" command="$HOME/.config/hyprdash/panel-runner.sh" {
+            args "gpu_panel.py"
+        }
+    }
+}

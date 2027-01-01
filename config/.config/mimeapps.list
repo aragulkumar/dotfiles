@@ -1,6 +1,11 @@
 [Default Applications]
-text/html=zen.desktop
-application/xhtml+xml=zen.desktop
-x-scheme-handler/http=zen.desktop
-x-scheme-handler/https=zen.desktop
-x-scheme-handler/chrome=zen.desktop
+text/html=zen-links.desktop;zen.desktop;
+application/xhtml+xml=zen-links.desktop;zen.desktop;
+application/x-extension-htm=zen-links.desktop;zen.desktop;
+application/x-extension-html=zen-links.desktop;zen.desktop;
+application/x-extension-shtml=zen-links.desktop;zen.desktop;
+application/x-extension-xhtml=zen-links.desktop;zen.desktop;
+application/x-extension-xht=zen-links.desktop;zen.desktop;
+x-scheme-handler/http=zen-links.desktop;zen.desktop;
+x-scheme-handler/https=zen-links.desktop;zen.desktop;
+x-scheme-handler/chrome=zen-links.desktop;zen.desktop;

@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Launch the HyprDash JARVIS-style startup dashboard in Ghostty + Zellij.
+set -u
+
+DASH_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/hyprdash"
+TITLE="HYPRDASH"
+SESSION="hyprdash"
+LOG="${XDG_CACHE_HOME:-$HOME/.cache}/hyprdash.log"
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/hyprdash.lock"
+
+mkdir -p "$(dirname "$LOG")"
+: >"$LOG"
+
+log() { printf '%s\n' "$*" >>"$LOG"; }
+
+for cmd in ghostty zellij; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        log "missing dependency: $cmd"
+        exit 1
+    fi
+done
+
+for f in "$DASH_DIR/zellij.kdl" "$DASH_DIR/layout.kdl" "$DASH_DIR/fetch-panel.sh" \
+         "$DASH_DIR/panel-runner.sh" "$DASH_DIR/cpu_panel.py" "$DASH_DIR/gpu_panel.py"; do
+    if [ ! -e "$f" ]; then
+        log "missing dashboard file: $f"
+        exit 1
+    fi
+done
+
+# Single-instance guard. The lock is inherited by Ghostty until it exits.
+if command -v flock >/dev/null 2>&1; then
+    exec 9>"$LOCK"
+    if ! flock -n 9; then
+        log "another launcher holds $LOCK; exiting"
+        exit 0
+    fi
+fi
+
+strip_ansi() { sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g'; }
+
+# If a dashboard window is already on screen, do nothing.
+if hyprctl clients 2>/dev/null | grep -q 'HYPRDASH'; then
+    log "HYPRDASH window already exists; exiting"
+    exit 0
+fi
+
+# If a stale zellij session exists but its window is gone, clean it up.
+if zellij list-sessions 2>/dev/null | strip_ansi | grep -q "^${SESSION} "; then
+    log "removing stale zellij session: $SESSION"
+    zellij kill-session "$SESSION" >/dev/null 2>&1 || true
+    zellij delete-session "$SESSION" >/dev/null 2>&1 || true
+fi
+
+log "launching $TITLE at $(date -Is)"
+
+exec ghostty \
+    --title="$TITLE" \
+    --gtk-single-instance=false \
+    --background="#05080a" \
+    --foreground="#b8ffe6" \
+    --font-family="JetBrainsMono Nerd Font" \
+    --font-family="Adwaita Mono" \
+    --font-family="Noto Sans Symbols 2" \
+    --font-size=8 \
+    --font-thicken=true \
+    --font-thicken-strength=48 \
+    --window-padding-x=0 \
+    --window-padding-y=0 \
+    --window-decoration=none \
+    --cursor-style=bar \
+    --cursor-style-blink=false \
+    --confirm-close-surface=false \
+    -e zellij --config "$DASH_DIR/zellij.kdl" --layout "$DASH_DIR/layout.kdl" \
+    >>"$LOG" 2>&1

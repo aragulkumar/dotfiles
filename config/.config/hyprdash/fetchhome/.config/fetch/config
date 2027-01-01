@@ -1,0 +1,24 @@
+# HyprDash FETCH panel configuration (isolated from the normal fetch config)
+os
+kernel
+uptime
+memory
+shell
+
+label_color=green
+separator=━
+shading_mode=sextants
+box=0
+
+logo_outer=green
+logo_inner=cyan
+
+light=top-left
+spin=xy
+speed=0.8
+size=1.2
+depth=1.6
+height=20
+
+v_alignment=center
+h_alignment=left

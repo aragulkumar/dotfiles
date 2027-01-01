@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+NoDisplay=true
+Name=Zen
+Comment=Opens links in the running Zen window; the menu entry is the sandboxed one
+Exec=zen-browser %u
+MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/chrome;

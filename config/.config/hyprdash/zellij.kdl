@@ -1,0 +1,41 @@
+// HyprDash session configuration - no bars, thin JARVIS frames.
+session_name "hyprdash"
+attach_to_session false
+session_serialization false
+
+on_force_close "quit"
+on_quit "quit"
+
+pane_frames true
+pane_frame_style "full"
+bars_hidden_on_start "all"
+hidden_bars_notification false
+mode_hints_when_bars_hidden false
+show_startup_tips false
+show_release_notes false
+default_mode "normal"
+
+ui {
+    pane_frames {
+        hide_session_name true
+        rounded_corners false
+        border_style "single"
+    }
+}
+
+theme "hyprdash"
+themes {
+    hyprdash {
+        fg 180 255 230
+        bg 5 8 10
+        red 255 90 90
+        green 57 255 136
+        yellow 255 210 90
+        blue 56 189 248
+        magenta 200 140 255
+        orange 255 150 70
+        cyan 34 211 238
+        black 8 12 14
+        white 220 255 244
+    }
+}
