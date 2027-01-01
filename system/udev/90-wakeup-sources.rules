@@ -1,0 +1,5 @@
+# Keep the internal keyboard wake source enabled across boots and device resets.
+ACTION=="add", SUBSYSTEM=="serio", KERNEL=="serio0", ATTR{power/wakeup}="enabled"
+
+# Enable touchpad wake only if the i2c HID device exposes a wakeup attribute.
+ACTION=="add", SUBSYSTEM=="i2c", ATTR{name}=="ASUP1205:00", TEST=="power/wakeup", ATTR{power/wakeup}="enabled"
