@@ -1,80 +1,149 @@
 # dotfiles
 
-Personal Arch Linux + Hyprland configuration, managed with Git and symlinks.
+Personal Arch Linux + Hyprland desktop with a macOS-style look, managed with Git
+and symlinks.
 
 The repository is the **source of truth**. Real config files in `$HOME` are
 symlinks pointing back here, so editing `~/.config/hypr/hyprland.lua` edits
 `~/dotfiles/config/.config/hypr/hyprland.lua` directly.
 
+## Set up a new laptop
+
+1. Install Arch Linux, for example with `archinstall`. The *Minimal* profile is
+   enough. Create a user with sudo rights and choose **NetworkManager** for the
+   network. Any username works.
+
+2. Sign in as that user and run:
+
+   ```bash
+   sudo pacman -S --needed git
+   git clone https://github.com/aragulkumar/dotfiles.git ~/dotfiles
+   cd ~/dotfiles
+   ./bootstrap.sh
+   ```
+
+   This downloads about 5 GB and needs about 25 GB of free disk space.
+
+   `./bootstrap.sh --yes` runs unattended: it asks for the sudo password once and
+   skips all confirmations, including yay's review of AUR build files.
+   `./bootstrap.sh --dry-run` only shows what would happen.
+
+3. Restart, then sign in on the MacTahoe login screen.
+
+`bootstrap.sh` runs these steps in order. Each one can also be run on its own, and
+running them again skips whatever is already in place.
+
+| Step | Script                                   | What it sets up |
+| ---- | ---------------------------------------- | --------------- |
+| 1    | `scripts/install-packages.sh`            | All official and AUR packages, plus the CPU microcode and NVIDIA driver this machine needs |
+| 2    | `install.sh`                             | Links the config files into `$HOME` |
+| 3    | `scripts/install-themes.sh`              | MacTahoe GTK, icon and cursor themes, the default wallpaper, the `fetch` logo |
+| 4    | `scripts/install-sandboxed-launchers.sh` | Launchers that start browsers and media apps inside Firejail |
+| 5    | `scripts/install-system.sh`              | Login screen, Caps Lock as Super, never suspend, network printers, boot services, Docker without sudo |
+
+If one part fails, for example an AUR package that does not build, the others still
+continue. The end of the output names the script to run again.
+
+### Finish by hand
+
+These depend on you or on the new machine:
+
+- **Git identity:** run `cp git/.gitconfig.example git/.gitconfig`, fill in your name
+  and email, then run `./install.sh` again.
+- **Accounts:** sign in to GitHub (`gh auth login`), browsers, Spotify, Vesktop and
+  other apps, and create or copy your SSH and GPG keys.
+- **Connections:** join your Wi-Fi networks and pair Bluetooth devices.
+- **Display size:** `scale = 1.25` in `config/.config/hypr/hyprland.lua` suits a
+  15-inch 1920x1080 screen. Change it, or use `"auto"`, for another display.
+- **Older NVIDIA cards:** the driver installed is `nvidia-open`, which needs a
+  GTX 16, RTX 20 or newer.
+- **Tools with their own installers:** Claude Code, Neon CLI and Antigravity CLI
+  are not in the package lists.
+
+### Left out on purpose
+
+This repository is public. Its files do not contain passwords, tokens, SSH or GPG
+keys, the personal `git/.gitconfig`, browser profiles, Wi-Fi networks, or app
+sign-ins and history.
+
 ## Repository structure
 
 ```text
 dotfiles/
+├── bootstrap.sh               # sets up a whole new machine
+├── install.sh                 # links config files into $HOME
 ├── config/
 │   ├── .cache/
-│   │   └── nwg-dock-pinned # Ghostty, Zen, and Nemo dock pins
-│   └── .config/
-│       ├── nvim/          # Neovim
-│       ├── hypr/          # Hyprland (hyprland.lua)
-│       ├── waybar/        # Waybar (config.jsonc, style.css)
-│       ├── rofi/          # Spotlight-style application launcher
-│       ├── mako/          # Notification daemon styling
-│       ├── nwg-dock-hyprland/ # Floating application dock
-│       ├── gtk-3.0/        # Shared GTK theme, icon, cursor, and font selection
-│       ├── kitty/         # Kitty terminal
-│       └── zellij/        # Zellij multiplexer
+│   │   └── nwg-dock-pinned    # Ghostty, Zen, and Nemo dock pins
+│   ├── .config/
+│   │   ├── hypr/              # Hyprland, Hypridle, Hyprlock
+│   │   ├── waybar/            # top bar
+│   │   ├── rofi/              # Spotlight-style application launcher
+│   │   ├── mako/              # notifications
+│   │   ├── nwg-dock-hyprland/ # application dock
+│   │   ├── gtk-3.0/           # GTK theme, icon, cursor, and font selection
+│   │   ├── qt6ct/, kdeglobals # dark look for Qt and KDE apps
+│   │   ├── environment.d/     # application menu support for GTK apps
+│   │   ├── ghostty/, kitty/   # terminals
+│   │   ├── zellij/            # terminal multiplexer
+│   │   ├── hyprdash/          # CPU, GPU, and system dashboard
+│   │   ├── fastfetch/, fetch/ # terminal greeting
+│   │   ├── nvim/              # Neovim
+│   │   ├── imv/               # image viewer
+│   │   └── mimeapps.list      # default applications
+│   └── .local/share/applications/
 ├── shell/
 │   ├── .bashrc
-│   ├── .bashrc.legacy     # archived previous bashrc (not linked)
+│   ├── .bashrc.legacy         # archived previous bashrc (not linked)
 │   └── .zshrc
 ├── git/
-│   ├── .gitconfig         # local/private, git-ignored
-│   └── .gitconfig.example # tracked template
-├── scripts/
-│   ├── desktop-session-start
-│   ├── install-desktop-packages.sh
-│   ├── waybar-brightness
-│   └── export-packages.sh # regenerate packages/pkglist.txt
-├── wallpapers/
+│   ├── .gitconfig             # local/private, git-ignored
+│   └── .gitconfig.example     # tracked template
+├── system/                    # files for /etc and /usr
+│   ├── keyd/                  # Caps Lock as Super
+│   ├── sddm/                  # MacTahoe login screen
+│   ├── systemd/               # never suspend, keyd restart around suspend
+│   └── udev/                  # wake on keyboard and touchpad
 ├── packages/
-│   └── pkglist.txt        # pacman -Qqe output
-├── install.sh
-└── README.md
+│   ├── pacman.txt             # official packages
+│   ├── aur.txt                # AUR packages
+│   └── hardware.txt           # kernel, drivers, and boot loader, for reference
+└── scripts/
+    ├── install-*.sh           # the bootstrap steps described above
+    ├── export-packages.sh     # regenerate packages/*.txt
+    ├── desktop-session-start  # starts the bar, dock, wallpaper, and so on
+    ├── hyprdash               # opens the dashboard
+    └── waybar-brightness
 ```
 
-Empty config directories contain a `.gitkeep` so Git preserves them.
+## How the links work
 
-## How the symlinks work
+`install.sh` links each file or folder in its `MAPPINGS` array to the same place
+under `$HOME`; for example, `config/.config/waybar` is linked from
+`~/.config/waybar`. These are linked from somewhere else:
 
-| Repository path                  | Linked from            |
-| -------------------------------- | ---------------------- |
-| `config/.config/hypr`            | `~/.config/hypr`       |
-| `config/.config/waybar`          | `~/.config/waybar`     |
-| `config/.config/rofi`            | `~/.config/rofi`       |
-| `config/.config/mako`            | `~/.config/mako`       |
-| `config/.config/nwg-dock-hyprland` | `~/.config/nwg-dock-hyprland` |
-| `config/.cache/nwg-dock-pinned`   | `~/.cache/nwg-dock-pinned` |
-| `config/.config/gtk-3.0/settings.ini` | `~/.config/gtk-3.0/settings.ini` |
-| `scripts/desktop-session-start`   | `~/.local/bin/dotfiles-desktop-start` |
-| `scripts/waybar-brightness`       | `~/.local/bin/dotfiles-waybar-brightness` |
-| `config/.config/kitty`           | `~/.config/kitty`      |
-| `config/.config/nvim`            | `~/.config/nvim`       |
-| `config/.config/zellij`          | `~/.config/zellij`     |
-| `shell/.bashrc`                  | `~/.bashrc`            |
-| `shell/.zshrc`                   | `~/.zshrc`             |
-| `git/.gitconfig`                 | `~/.gitconfig`         |
+| Repository path                 | Linked from                               |
+| ------------------------------- | ----------------------------------------- |
+| `shell/.bashrc`, `shell/.zshrc` | `~/.bashrc`, `~/.zshrc`                   |
+| `git/.gitconfig`                | `~/.gitconfig`                            |
+| `scripts/desktop-session-start` | `~/.local/bin/dotfiles-desktop-start`     |
+| `scripts/waybar-brightness`     | `~/.local/bin/dotfiles-waybar-brightness` |
+| `scripts/hyprdash`              | `~/.local/bin/hyprdash`                   |
 
 A symlink is a pointer, not a copy. `~/.config/waybar` *is* the directory
 `~/dotfiles/config/.config/waybar`. There is only one copy of every file, so
 there is nothing to sync back and forth.
 
+Files in the `COPIES` array (`mimeapps.list`, `kdeglobals`, and the qt6ct files) are
+copied once instead, because apps rewrite them. Later changes to them in `$HOME` do
+not reach the repository by themselves.
+
 `install.sh` is idempotent: it skips links that are already correct, and it
-never overwrites a real file — it moves it to a timestamped backup first.
+never overwrites a real file — it moves it to a timestamped backup first. It never
+uses sudo or installs packages. `./install.sh --desktop-only` links only the desktop
+configs and helper scripts, and leaves shell and other dotfiles alone.
 
-## Liquid Glass desktop session
-
-The desktop keeps Hyprland and the existing keybinds, terminal workflow, GTK
-theme, icon theme, and cursor theme. Its user interface is provided by:
+## Desktop session
 
 - **Waybar** for the rounded top status bar, workspaces, clock, tray, audio,
   Bluetooth, battery, brightness, and compact CPU/RAM readings.
@@ -89,124 +158,71 @@ theme, icon theme, and cursor theme. Its user interface is provided by:
 - **nwg-dock-hyprland** for the bottom application dock, hidden until the
   pointer reaches the bottom edge.
 - **Mako** for notifications.
-- **Hypridle + Hyprlock** for idle handling, suspend locking, and the blurred
-  lock screen.
+- **Hypridle + Hyprlock** for idle handling and the blurred lock screen.
 - **Ghostty + Zellij** for the terminal and multiplexer, using the shared
   Modus graphite, silver, and lavender palette.
-- **awww** for wallpaper rendering. Wallpaper content is user-selected and is
-  not copied from another desktop project.
+- **awww** for wallpaper rendering.
+- **HyprDash** for a terminal dashboard, opened with `hyprdash`.
+- **SDDM** with the MacTahoe theme for the login screen.
 
-Modus supplies the shared dark Material palette, glass opacity tiers, and
-8/12/16/20 px radius scale. The desktop keeps its Apple-style top bar,
-Spotlight launcher, and auto-hidden dock, with a 50% Waybar panel, 35% dock,
-60% launcher and notification surfaces, lavender selected states, silver
-outlines, and SF Pro Rounded typography. The MacTahoe dark GTK, icon, and
-cursor themes and JetBrains Mono font are already installed, so the setup
-reuses them. Nemo
-keeps its existing icon view, hidden-file preference, and sidebar. Hyprland
-blur is limited to the Waybar, dock, notification, and launcher layers;
-application windows stay opaque for text clarity.
+[Modus](https://github.com/S4NKALP/Modus) supplies the shared dark Material
+palette, glass opacity tiers, and 8/12/16/20 px radius scale. The desktop keeps its
+Apple-style top bar, Spotlight launcher, and auto-hidden dock, with a 50% Waybar
+panel, 35% dock, 60% launcher and notification surfaces, lavender selected states,
+silver outlines, and SF Pro Rounded typography. Hyprland blur is limited to the
+Waybar, dock, notification, and launcher layers; application windows stay opaque
+for text clarity.
 
-The old Modus checkout and its configuration are left on disk. The Hyprland
-session starter no longer launches it. Run `scripts/install-desktop-packages.sh`
-to ensure Hyprlock, nwg-dock-hyprland, Hyprshot, btop, and the NetworkManager
-applet are installed, then run `./install.sh --desktop-only` to link only the
-desktop configs and helper scripts. This mode leaves shell and other dotfiles
-alone.
 The starter at `~/.local/bin/dotfiles-desktop-start` launches each component
 independently and logs startup details to
 `~/.cache/dotfiles-desktop-session.log`. If one optional program is missing,
 the other components still start.
 
-Set `DOTFILES_WALLPAPER` to an image path in the session environment to have
-the starter load it with a short fade through awww. Without that variable the
-starter leaves wallpaper selection alone.
+**Wallpaper:** awww remembers the last wallpaper you set, for example with
+`awww img ~/Pictures/photo.jpg`. If there is none yet, as on a new machine, the
+starter shows the default one from `scripts/install-themes.sh`. Set
+`DOTFILES_WALLPAPER` to an image path in the session environment to always load
+that image instead.
 
-Modus is not deleted or edited. The pre-migration Hyprland, idle, Waybar, and
-Ghostty files are copied to `~/.dotfiles-backup/<timestamp>-liquid-glass/`.
-To roll back, restore those files to their matching paths under
-`config/.config/` and log out and back in; the previous Hyprland file starts
-Modus again. The package install is additive and does not remove anything.
+**Lid and sleep:** closing the lid locks the session and turns the screen off; the
+machine never suspends. To allow suspending, delete
+`/etc/systemd/logind.conf.d/99-never-suspend.conf` and
+`/etc/systemd/sleep.conf.d/99-never-suspend.conf`, then restart.
 
-## Fresh Arch Linux installation
+**Sandboxed apps:** the launchers for the browsers, mpv, imv, SongRec, Spotify,
+Vesktop and VSCodium start the app inside Firejail. Run
+`scripts/install-sandboxed-launchers.sh` again if an update changes one of them.
+Starting an app from a terminal does not use the sandbox.
 
-1. Install Git and clone the repository:
+## Packages
 
-   ```bash
-   sudo pacman -S --needed git
-   git clone git@github.com:aragulkumar/dotfiles.git ~/dotfiles
-   ```
+The lists in `packages/` contain the explicitly installed packages. Regenerate them
+after installing or removing something, then commit the result:
 
-   (Use the HTTPS URL if SSH keys are not set up yet.)
+```bash
+~/dotfiles/scripts/export-packages.sh
+```
 
-2. Preview what will happen:
+`pacman.txt` and `aur.txt` are installed on every machine. `hardware.txt` is only for
+reference: `install-packages.sh` picks the microcode and driver for the machine it
+runs on.
 
-   ```bash
-   cd ~/dotfiles
-   ./install.sh --dry-run
-   ```
-
-3. Apply it:
-
-   ```bash
-   ./install.sh
-   ```
-
-   Existing files are backed up to `~/.dotfiles-backup/<timestamp>/`.
-
-4. Restore your Git identity (it is intentionally not committed):
-
-   ```bash
-   cp ~/dotfiles/git/.gitconfig.example ~/dotfiles/git/.gitconfig
-   $EDITOR ~/dotfiles/git/.gitconfig
-   ```
-
-5. Install packages (optional, review the list first):
-
-   ```bash
-   less ~/dotfiles/packages/pkglist.txt
-   sudo pacman -S --needed - < ~/dotfiles/packages/pkglist.txt
-   ```
-
-   `install.sh` never installs packages.
-
-   For the lock screen and dock added to this setup, run:
-
-   ```bash
-   ./scripts/install-desktop-packages.sh
-   ```
-
-6. Reload your shell:
-
-   ```bash
-   exec bash
-   ```
-
-   Log out and back in (or restart Hyprland) for Hyprland/Waybar changes.
+The themes, the wallpaper and `fetch` are downloaded from their own projects, at the
+exact versions written at the top of `scripts/install-themes.sh`.
 
 ## Adding a new configuration
 
-1. Create the directory inside the repository, for example:
+1. Move the existing config into the repository:
 
    ```bash
-   mkdir -p ~/dotfiles/config/.config/rofi
+   mv ~/.config/foo ~/dotfiles/config/.config/foo
    ```
 
-2. Move the existing config in (back it up first if you want to be cautious),
-   then replace the original with a symlink. Either add the mapping to
-   `MAPPINGS` in `install.sh` and re-run it:
+2. Add a line for it to the `MAPPINGS` array in `install.sh`, then run the script:
 
    ```bash
-   # add this line to the MAPPINGS array:
-   #   "config/.config/rofi|.config/rofi"
+   # "config/.config/foo|.config/foo"
    ./install.sh
-   ```
-
-   or link manually:
-
-   ```bash
-   mv ~/.config/rofi ~/dotfiles/config/.config/rofi
-   ln -s ~/dotfiles/config/.config/rofi ~/.config/rofi
    ```
 
 3. Commit the change (see below).
@@ -230,17 +246,6 @@ Check what you are about to commit — never commit secrets:
 git diff --cached
 ```
 
-## Packages
-
-`packages/pkglist.txt` lists explicitly installed packages from `pacman -Qqe`.
-Regenerate it after installing or removing packages:
-
-```bash
-~/dotfiles/scripts/export-packages.sh
-```
-
-The file is informational only; setup never installs anything automatically.
-
 ## Restoring backups
 
 Every run of `install.sh` stores replaced files under:
@@ -249,22 +254,17 @@ Every run of `install.sh` stores replaced files under:
 ~/.dotfiles-backup/<timestamp>/
 ```
 
-The directory mirrors your home layout, so to restore one file:
+The directory mirrors your home layout. To restore something, move the symlink
+out of the way, then copy the backup back:
 
 ```bash
 ls ~/.dotfiles-backup/
-cp -a ~/.dotfiles-backup/20260101-120000/.config/waybar ~/.config/waybar
-```
-
-To restore everything from one backup, first remove the corresponding
-symlinks, then copy the backup back:
-
-```bash
 mv ~/.config/waybar ~/.config/waybar.current   # keep the symlink target safe
 cp -a ~/.dotfiles-backup/<timestamp>/.config/waybar ~/.config/waybar
 ```
 
-Nothing is ever silently deleted: originals are moved, not removed.
+`scripts/install-system.sh` keeps the system files it replaces in
+`/var/backups/dotfiles/<timestamp>/`.
 
 ## Secrets
 
@@ -278,17 +278,10 @@ remove it from history.
 
 ## Troubleshooting
 
-Check every link at once:
-
-```bash
-find ~ -maxdepth 2 -type l -lname "$HOME/dotfiles/*" -printf '%p -> %l\n'
-```
-
-Find broken links pointing into the repository:
-
-```bash
-find ~/dotfiles -xtype l
-```
-
-Re-running `./install.sh` repairs links that are missing or point elsewhere,
-without touching correct ones.
+- **Something is missing after the setup:** run `./bootstrap.sh` again. It skips
+  what is already done and lists anything that still fails.
+- **A config is not applied:** `./install.sh --dry-run` shows the state of every
+  link without changing anything. `./install.sh` repairs links that are missing or
+  point elsewhere, without touching correct ones.
+- **The bar, dock or wallpaper did not start:** look in
+  `~/.cache/dotfiles-desktop-session.log`.

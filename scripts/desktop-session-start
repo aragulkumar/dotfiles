@@ -39,15 +39,27 @@ start_once nwg-dock-hyprland nwg-dock-hyprland dock -d -p bottom -i 52 -mb 10 -h
 start_once 'wl-paste.*--type text.*cliphist store' wl-paste clipboard-text --type text --watch cliphist store
 start_once 'wl-paste.*--type image.*cliphist store' wl-paste clipboard-image --type image --watch cliphist store
 
-if [[ -n "${DOTFILES_WALLPAPER:-}" && -f "${DOTFILES_WALLPAPER}" ]] && command -v awww >/dev/null 2>&1; then
+# awww restores the last wallpaper by itself. DOTFILES_WALLPAPER overrides it, and the
+# default from install-themes.sh is used when there is nothing to restore (first login).
+default_wallpaper="$HOME/.local/share/wallpapers/mactahoe-default.png"
+if command -v awww >/dev/null 2>&1; then
   (
+    ready=0
     for _ in {1..20}; do
-      if awww query >/dev/null 2>&1; then
-        awww img "$DOTFILES_WALLPAPER" --transition-type fade --transition-duration 1
-        exit
+      if state="$(awww query 2>/dev/null)"; then
+        ready=1
+        if [[ -n "${DOTFILES_WALLPAPER:-}" && -f "${DOTFILES_WALLPAPER}" ]]; then
+          awww img "$DOTFILES_WALLPAPER" --transition-type fade --transition-duration 1
+          exit
+        fi
+        [[ "$state" == *"displaying: image:"* ]] && exit
       fi
       sleep 0.25
     done
-    printf '[warn] awww did not become ready; wallpaper was not changed\n' >> "$log_file"
+    if (( ! ready )); then
+      printf '[warn] awww did not become ready; wallpaper was not changed\n'
+    elif [[ -f "$default_wallpaper" ]]; then
+      awww img "$default_wallpaper" --transition-type fade --transition-duration 1
+    fi
   ) >> "$log_file" 2>&1 &
 fi

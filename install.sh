@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
 # install.sh — link this dotfiles repository into $HOME.
+# On a new machine run ./bootstrap.sh instead; it installs everything and calls this.
 #
 # Safe to run repeatedly (idempotent). Never uses sudo.
 # Existing files are moved to ~/.dotfiles-backup/<timestamp>/ before
@@ -25,30 +26,47 @@ DRY_RUN=0
 DESKTOP_ONLY=0
 BACKED_UP=0
 LINKED=0
+COPIED=0
 ALREADY=0
 SKIPPED=0
 ERRORS=0
 
-# Source path (relative to the repo) -> destination path (relative to $HOME).
+# Linked: source path in the repo | destination in $HOME | "desktop" if --desktop-only includes it.
 MAPPINGS=(
-  "config/.config/hypr|.config/hypr"
-  "config/.config/waybar|.config/waybar"
-  "config/.config/rofi|.config/rofi"
-  "config/.config/mako|.config/mako"
-  "config/.config/nwg-dock-hyprland|.config/nwg-dock-hyprland"
-  "config/.cache/nwg-dock-pinned|.cache/nwg-dock-pinned"
-  "config/.config/gtk-3.0/settings.ini|.config/gtk-3.0/settings.ini"
+  "config/.config/hypr|.config/hypr|desktop"
+  "config/.config/waybar|.config/waybar|desktop"
+  "config/.config/rofi|.config/rofi|desktop"
+  "config/.config/mako|.config/mako|desktop"
+  "config/.config/nwg-dock-hyprland|.config/nwg-dock-hyprland|desktop"
+  "config/.cache/nwg-dock-pinned|.cache/nwg-dock-pinned|desktop"
+  "config/.config/gtk-3.0/settings.ini|.config/gtk-3.0/settings.ini|desktop"
+  "config/.config/environment.d/appmenu.conf|.config/environment.d/appmenu.conf|desktop"
+  "config/.config/ghostty/config|.config/ghostty/config|desktop"
+  "config/.config/zellij|.config/zellij|desktop"
+  "config/.config/hyprdash|.config/hyprdash|desktop"
+  "config/.config/imv/config|.config/imv/config|desktop"
   "config/.config/kitty|.config/kitty"
-  "config/.config/ghostty/config|.config/ghostty/config"
-  "config/.config/mimeapps.list|.config/mimeapps.list"
-  "config/.config/xdg-terminals.list|.config/xdg-terminals.list"
   "config/.config/nvim|.config/nvim"
-  "config/.config/zellij|.config/zellij"
+  "config/.config/fetch/config|.config/fetch/config"
+  "config/.config/fastfetch/config.jsonc|.config/fastfetch/config.jsonc"
+  "config/.config/fastfetch/rotate.sh|.config/fastfetch/rotate.sh"
+  "config/.config/xdg-terminals.list|.config/xdg-terminals.list"
+  "config/.local/share/applications/zen-links.desktop|.local/share/applications/zen-links.desktop"
   "shell/.bashrc|.bashrc"
   "shell/.zshrc|.zshrc"
   "git/.gitconfig|.gitconfig"
-  "scripts/desktop-session-start|.local/bin/dotfiles-desktop-start"
-  "scripts/waybar-brightness|.local/bin/dotfiles-waybar-brightness"
+  "scripts/desktop-session-start|.local/bin/dotfiles-desktop-start|desktop"
+  "scripts/waybar-brightness|.local/bin/dotfiles-waybar-brightness|desktop"
+  "scripts/hyprdash|.local/bin/hyprdash|desktop"
+)
+
+# Copied once, never linked or overwritten: apps rewrite these files themselves,
+# which would put machine-specific changes into the repo.
+COPIES=(
+  "config/.config/mimeapps.list|.config/mimeapps.list"
+  "config/.config/kdeglobals|.config/kdeglobals|desktop"
+  "config/.config/qt6ct/qt6ct.conf|.config/qt6ct/qt6ct.conf|desktop"
+  "config/.config/qt6ct/colors/impasto.conf|.config/qt6ct/colors/impasto.conf|desktop"
 )
 
 if [ -t 1 ]; then
@@ -63,7 +81,7 @@ warn()  { printf '%s[warn]%s  %s\n'  "$YELLOW" "$RESET" "$*"; }
 err()   { printf '%s[error]%s %s\n'  "$RED"    "$RESET" "$*" >&2; }
 
 usage() {
-  sed -n '2,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 for arg in "$@"; do
@@ -113,34 +131,19 @@ backup_dest() {
   warn "backed up $dest -> $target"
 }
 
-is_desktop_mapping() {
-  case "$1" in
-    "config/.config/hypr|.config/hypr"|\
-    "config/.config/waybar|.config/waybar"|\
-    "config/.config/rofi|.config/rofi"|\
-    "config/.config/mako|.config/mako"|\
-    "config/.config/nwg-dock-hyprland|.config/nwg-dock-hyprland"|\
-    "config/.cache/nwg-dock-pinned|.cache/nwg-dock-pinned"|\
-    "config/.config/gtk-3.0/settings.ini|.config/gtk-3.0/settings.ini"|\
-    "config/.config/zellij|.config/zellij"|\
-    "config/.config/ghostty/config|.config/ghostty/config"|\
-    "scripts/desktop-session-start|.local/bin/dotfiles-desktop-start"|\
-    "scripts/waybar-brightness|.local/bin/dotfiles-waybar-brightness")
-      return 0
-      ;;
-    *) return 1 ;;
-  esac
+# Sets src and dest from a mapping; fails if --desktop-only leaves it out.
+read_mapping() {
+  local src_part dest_part scope
+  IFS='|' read -r src_part dest_part scope <<< "$1"
+  [ "$DESKTOP_ONLY" -eq 0 ] || [ "$scope" = desktop ] || return 1
+  src_rel="$src_part"
+  src="$REPO_DIR/$src_part"
+  dest="$HOME_DIR/$dest_part"
 }
 
 # ---- main loop -------------------------------------------------------------
 for mapping in "${MAPPINGS[@]}"; do
-  if [ "$DESKTOP_ONLY" -eq 1 ] && ! is_desktop_mapping "$mapping"; then
-    continue
-  fi
-  src_rel="${mapping%%|*}"
-  dest_rel="${mapping#*|}"
-  src="$REPO_DIR/$src_rel"
-  dest="$HOME_DIR/$dest_rel"
+  read_mapping "$mapping" || continue
 
   if [ ! -e "$src" ] && [ ! -L "$src" ]; then
     warn "source missing, skipping: $src_rel"
@@ -178,18 +181,37 @@ for mapping in "${MAPPINGS[@]}"; do
   fi
 done
 
+# ---- copies ----------------------------------------------------------------
+for mapping in "${COPIES[@]}"; do
+  read_mapping "$mapping" || continue
+
+  # Earlier versions of this script linked some of these files.
+  if same_target "$dest" "$src"; then
+    [ "$DRY_RUN" -eq 1 ] || rm "$dest"
+  elif [ -e "$dest" ] || [ -L "$dest" ]; then
+    ok "keeping your own: $dest"
+    ALREADY=$((ALREADY + 1))
+    continue
+  fi
+
+  if [ "$DRY_RUN" -eq 1 ]; then
+    info "would copy: $src_rel -> $dest"
+    COPIED=$((COPIED + 1))
+  elif mkdir -p "$(dirname "$dest")" && cp "$src" "$dest"; then
+    ok "copied: $dest"
+    COPIED=$((COPIED + 1))
+  else
+    err "failed to copy $dest"
+    ERRORS=$((ERRORS + 1))
+  fi
+done
+
 # ---- verify ----------------------------------------------------------------
 if [ "$DRY_RUN" -eq 0 ]; then
   echo
   info "verifying links..."
   for mapping in "${MAPPINGS[@]}"; do
-    if [ "$DESKTOP_ONLY" -eq 1 ] && ! is_desktop_mapping "$mapping"; then
-      continue
-    fi
-    src_rel="${mapping%%|*}"
-    dest_rel="${mapping#*|}"
-    src="$REPO_DIR/$src_rel"
-    dest="$HOME_DIR/$dest_rel"
+    read_mapping "$mapping" || continue
     [ ! -e "$src" ] && [ ! -L "$src" ] && continue
     if [ -L "$dest" ] && [ ! -e "$dest" ]; then
       err "broken symlink: $dest"
@@ -205,6 +227,7 @@ fi
 echo
 printf '%sSummary%s\n' "$BLUE" "$RESET"
 printf '  linked:      %d\n' "$LINKED"
+printf '  copied:      %d\n' "$COPIED"
 printf '  already ok:  %d\n' "$ALREADY"
 printf '  skipped:     %d\n' "$SKIPPED"
 printf '  backed up:   %d\n' "$BACKED_UP"
