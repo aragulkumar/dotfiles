@@ -26,7 +26,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = 1.25,
 })
 
 
@@ -53,6 +53,8 @@ local runner = "rofi -show run"
 hl.on("hyprland.start", function ()
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd("$HOME/.local/bin/dotfiles-desktop-start")
+  -- HyprDash is manual-only now. Run `hyprdash` when you want the dashboard.
+  -- hl.exec_cmd("$HOME/.local/bin/hyprdash")
   end)
 
 
@@ -64,6 +66,8 @@ hl.on("hyprland.start", function ()
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "MacTahoe-dark-cursors")
+hl.env("HYPRCURSOR_THEME", "MacTahoe-dark-cursors")
 hl.env("TERMINAL", "ghostty")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
@@ -304,7 +308,6 @@ for i = 1, 10 do
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Lock screen
@@ -395,6 +398,24 @@ hl.window_rule({
     match   = { class = "^(chromium)$" },
     opacity = "1.0 override 1.0 override",
 })
+hl.window_rule({
+    name    = "brave-no-transparency",
+    match   = { class = "^(brave-browser|Brave-browser)$" },
+    opacity = "1.0 override 1.0 override",
+})
+-- HyprDash startup dashboard (matches the Ghostty initial title).
+-- Geometry is in Hyprland layout pixels for the 1920x1080 @ 1.5 display.
+hl.window_rule({
+    name        = "hyprdash-window",
+    match       = { initial_title = "HYPRDASH" },
+    float       = true,
+    size        = "1244 642",
+    move        = "18 60",
+    border_size = 0,
+    rounding    = 0,
+    opacity     = "1.0 override 1.0 override",
+    no_focus    = true,
+})
 
 -- Keep Ghostty text opaque; transparency/blur is handled by Ghostty's background opacity.
 hl.window_rule({
@@ -412,5 +433,6 @@ hl.layer_rule({
 })
 
 -- Lid switch: lock and turn display off without suspending the system.
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd([[loginctl lock-session && sleep 0.5 && hyprctl dispatch dpms off]]), { locked = true })
-hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd([[hyprctl dispatch dpms on]]), { locked = true })
+-- With a Lua config, `hyprctl dispatch` only accepts Lua ("dpms off" is a syntax error).
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd([[loginctl lock-session && sleep 0.5 && hyprctl dispatch 'hl.dsp.dpms({ action = "off" })']]), { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.dpms({ action = "on" }), { locked = true })
