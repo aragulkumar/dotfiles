@@ -58,7 +58,8 @@ These depend on you or on the new machine:
 - **Older NVIDIA cards:** the driver installed is `nvidia-open`, which needs a
   GTX 16, RTX 20 or newer.
 - **Tools with their own installers:** Claude Code, Neon CLI and Antigravity CLI
-  are not in the package lists.
+  are not in the package lists. The setup already tells Claude Code to leave its
+  credit line out of commits and pull requests.
 
 ### Left out on purpose
 
@@ -75,6 +76,7 @@ dotfiles/
 ├── config/
 │   ├── .cache/
 │   │   └── nwg-dock-pinned    # Ghostty, Zen, and Nemo dock pins
+│   ├── .claude/settings.json  # no Claude credit line in commits and pull requests
 │   ├── .config/
 │   │   ├── hypr/              # Hyprland, Hypridle, Hyprlock
 │   │   ├── waybar/            # top bar
@@ -137,6 +139,10 @@ there is nothing to sync back and forth.
 Files in the `COPIES` array (`mimeapps.list`, `kdeglobals`, and the qt6ct files) are
 copied once instead, because apps rewrite them. Later changes to them in `$HOME` do
 not reach the repository by themselves.
+
+Files in the `MERGES` array (`.claude/settings.json`) are added to the app's own
+settings file. Only settings that are missing are added; the rest of the file stays
+as it is.
 
 `install.sh` is idempotent: it skips links that are already correct, and it
 never overwrites a real file — it moves it to a timestamped backup first. It never
@@ -248,7 +254,7 @@ git diff --cached
 
 ## Restoring backups
 
-Every run of `install.sh` stores replaced files under:
+Every run of `install.sh` stores the files it replaces or changes under:
 
 ```text
 ~/.dotfiles-backup/<timestamp>/

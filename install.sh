@@ -69,6 +69,12 @@ COPIES=(
   "config/.config/qt6ct/colors/impasto.conf|.config/qt6ct/colors/impasto.conf|desktop"
 )
 
+# Added to the app's own JSON settings file, which the app rewrites too. Only settings
+# that are missing are added; everything already in the file is kept.
+MERGES=(
+  "config/.claude/settings.json|.claude/settings.json"
+)
+
 if [ -t 1 ]; then
   RED=$'\033[31m'; GREEN=$'\033[32m'; YELLOW=$'\033[33m'; BLUE=$'\033[34m'; RESET=$'\033[0m'
 else
@@ -114,6 +120,7 @@ same_target() {
   [ -L "$1" ] && [ -e "$1" ] && [ "$(readlink -f "$1")" = "$(readlink -f "$2")" ]
 }
 
+# Moves $1 to the backup folder, or copies it there if $2 is "copy".
 backup_dest() {
   local dest="$1" rel="${1#"$HOME_DIR"/}" target
   if [ "$DRY_RUN" -eq 1 ]; then
@@ -126,7 +133,7 @@ backup_dest() {
   if [ -e "$target" ] || [ -L "$target" ]; then
     target="$target.$RANDOM"
   fi
-  mv "$dest" "$target"
+  if [ "${2:-}" = copy ]; then cp -pL "$dest" "$target"; else mv "$dest" "$target"; fi
   BACKED_UP=$((BACKED_UP + 1))
   warn "backed up $dest -> $target"
 }
@@ -202,6 +209,36 @@ for mapping in "${COPIES[@]}"; do
     COPIED=$((COPIED + 1))
   else
     err "failed to copy $dest"
+    ERRORS=$((ERRORS + 1))
+  fi
+done
+
+# ---- merges ----------------------------------------------------------------
+for mapping in "${MERGES[@]}"; do
+  read_mapping "$mapping" || continue
+
+  if [ ! -s "$dest" ]; then
+    merged="$(<"$src")"
+  elif ! merged="$(jq -s '.[0] * .[1] * .[0]' "$dest" "$src")"; then
+    err "cannot add $src_rel to $dest: this needs jq and a valid JSON file"
+    ERRORS=$((ERRORS + 1))
+    continue
+  elif [ "$merged" = "$(jq . "$dest")" ]; then
+    ok "already set: $dest"
+    ALREADY=$((ALREADY + 1))
+    continue
+  else
+    backup_dest "$dest" copy
+  fi
+
+  if [ "$DRY_RUN" -eq 1 ]; then
+    info "would add settings: $src_rel -> $dest"
+    COPIED=$((COPIED + 1))
+  elif mkdir -p "$(dirname "$dest")" && printf '%s\n' "$merged" > "$dest"; then
+    ok "added settings: $dest"
+    COPIED=$((COPIED + 1))
+  else
+    err "failed to write $dest"
     ERRORS=$((ERRORS + 1))
   fi
 done
